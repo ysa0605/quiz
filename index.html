@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interdisciplinar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .quiz-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+        }
+        .score {
+            font-size: 20px;
+            text-align: center;
+            margin-top: 20px;
+            color: #ff4500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Quiz Interdisciplinar</h1>
+    <div id="quiz"></div>
+    <button id="submit">Trimite răspunsurile</button>
+    <div id="score" class="score"></div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "Matematică: Care este rezultatul lui 7 × 8?",
+            options: ["54", "56", "58", "64"],
+            answer: "56"
+        },
+        {
+            question: "Informatică: Ce înseamnă HTML?",
+            options: ["HyperText Markup Language", "HighText Machine Language", "Hyperlink and Text Markup", "Home Tool Markup Language"],
+            answer: "HyperText Markup Language"
+        },
+        {
+            question: "Fizică: Care este viteza luminii în vid?",
+            options: ["3 × 10^8 m/s", "3 × 10^6 m/s", "1.5 × 10^8 m/s", "3 × 10^5 km/s"],
+            answer: "3 × 10^8 m/s"
+        },
+        {
+            question: "Istorie: În ce an a început Al Doilea Război Mondial?",
+            options: ["1935", "1939", "1941", "1945"],
+            answer: "1939"
+        },
+        {
+            question: "Geografie: Care este cel mai lung fluviu din lume?",
+            options: ["Amazon", "Nil", "Yangtze", "Mississippi"],
+            answer: "Nil"
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+    const submitButton = document.getElementById('submit');
+    const scoreContainer = document.getElementById('score');
+
+    function loadQuiz() {
+        const output = [];
+        quizData.forEach((currentQuestion, index) => {
+            const options = currentQuestion.options.map(option =>
+                `<label>
+                    <input type="radio" name="question${index}" value="${option}">
+                    ${option}
+                </label>`
+            ).join('');
+            output.push(`
+                <div class="question-block">
+                    <div class="question">${currentQuestion.question}</div>
+                    <div class="options">${options}</div>
+                </div>
+            `);
+        });
+        quizContainer.innerHTML = output.join('');
+    }
+
+    function calculateScore() {
+        let score = 0;
+        quizData.forEach((currentQuestion, index) => {
+            const selectedOption = document.querySelector(`input[name=question${index}]:checked`);
+            if(selectedOption && selectedOption.value === currentQuestion.answer){
+                score++;
+            }
+        });
+        scoreContainer.textContent = `Scorul tău: ${score} din ${quizData.length}`;
+    }
+
+    loadQuiz();
+
+    submitButton.addEventListener('click', calculateScore);
+</script>
+
+</body>
+</html>
